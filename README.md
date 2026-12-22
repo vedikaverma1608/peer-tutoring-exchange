@@ -199,17 +199,17 @@ The collection saves generated IDs in variables automatically.
 
 ### Verification results
 
+### Verification results
+
 | Check | Result |
 |---|---|
 | Main sources compile with JDK 17 | Passed |
 | Automated tests (`mvn clean test`) | Passed — 6 tests, 0 failures, 0 errors |
 | Application startup with MySQL | Passed |
-| Tutor profile creation | Passed |
-| Tutor profile retrieval | Passed |
+| Tutor profile creation and retrieval | Passed |
 | Case-insensitive tag search | Passed |
-| Tutoring offer creation with an existing tutor | Passed |
-| Full Postman collection run | Not yet verified |
-| Database persistence after application restart | Not yet verified |
+| Tutoring offer creation with existing tutor | Passed |
+| Database persistence after application restart | Passed |
 
 Automated tests use an H2 in-memory database. Manual API checks were performed against the local MySQL database.
 
