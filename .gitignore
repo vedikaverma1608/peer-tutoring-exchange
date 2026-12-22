@@ -1,0 +1,7 @@
+target/
+application-local.properties
+.env
+*.class
+*.log
+.idea/
+.DS_Store
