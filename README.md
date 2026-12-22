@@ -15,7 +15,7 @@ Booking, authentication, pagination and a global error handler are outside Lab 0
 | Item | Use |
 |---|---|
 | Java 17, Maven 3.6.3+ | Language and build |
-| Spring Boot 3.5.16 | Application framework (final open-source 3.x release) |
+| Spring Boot 3.5.16 | Application framework |
 | spring-boot-starter-web | REST controllers, JSON |
 | spring-boot-starter-data-jpa | Spring Data JPA and Hibernate |
 | spring-boot-starter-validation | Bean Validation |
@@ -23,7 +23,7 @@ Booking, authentication, pagination and a global error handler are outside Lab 0
 | spring-boot-starter-test, H2 | Automated tests only |
 
 ## Project structure
-```
+```text
 src/main/java/edu/sst/peertutoringexchange/
   PeerTutoringExchangeApplication.java
   controller/  TutorProfileController, TutoringOfferController
@@ -35,6 +35,7 @@ src/main/resources/application.properties
 src/test/      API integration tests
 postman/       Postman collection
 ```
+
 A request flows Controller → Service → Repository → MySQL. Entities never leave the service layer.
 
 ## Database setup
@@ -43,10 +44,12 @@ A request flows Controller → Service → Repository → MySQL. Entities never 
 3. Supply your credentials in one of two ways.
 
 **Option A (simplest):** create `application-local.properties` next to `pom.xml`. Git ignores it.
+
 ```properties
 spring.datasource.username=root
 spring.datasource.password=your_mysql_password
 ```
+
 **Option B:** set environment variables.
 
 | Variable | Default |
@@ -89,21 +92,29 @@ Tables are created on first start (`ddl-auto=update`) and data survives restarts
 IDs shown assume an empty database.
 
 **Create a tutor:** `POST /api/profiles`
+
 ```json
 {"name":"Asha Rao","email":"asha@example.test","bio":"Teaches Java to beginners","subjectTags":["java"]}
 ```
+
 Response `201`:
+
 ```json
 {"id":1,"name":"Asha Rao","email":"asha@example.test","bio":"Teaches Java to beginners","subjectTags":["java"]}
 ```
+
 **Create an offer:** `POST /api/listings`
+
 ```json
 {"title":"Java collections practice","description":"Beginner exercises on lists and maps","topicTags":["collections"],"ownerId":1}
 ```
+
 Response `201`:
+
 ```json
 {"id":1,"title":"Java collections practice","description":"Beginner exercises on lists and maps","topicTags":["collections"],"ownerId":1}
 ```
+
 **Reads**
 - `GET /api/profiles/1` returns the profile object above; `GET /api/listings/1` returns the offer object.
 - `GET /api/profiles`, `/api/profiles/search?tag=JAVA` return an array of profile objects.
@@ -113,9 +124,11 @@ Response `201`:
 **Replace:** `PUT /api/profiles/1` takes the same four fields as create. `PUT /api/listings/1` takes the same four fields as create. Both return the updated object with the same ID.
 
 **Partial update:** `PATCH /api/profiles/1` with `{"bio":"Java mentor"}` returns:
+
 ```json
 {"id":1,"name":"Asha Rao","email":"asha@example.test","bio":"Java mentor","subjectTags":["java"]}
 ```
+
 `PATCH /api/listings/1` with `{"title":"Java collections workshop"}` changes only the title.
 
 **Errors** use Spring Boot's default body (`timestamp`, `status`, `error`, `message`, `path`). Validation failures also include an `errors` list whose `defaultMessage` explains each problem.
@@ -167,10 +180,14 @@ A service throws `ResponseStatusException` for 404 and 409, so no global error h
 ## Testing and verification
 
 ### Automated tests (no MySQL needed)
-```
+
+Run:
+
+```bash
 mvn clean test
 ```
-These use H2 in MySQL mode and cover CRUD, updates, search, owner lookup, 400, 404 and 409. H2 is not MySQL, so also run the checks below.
+
+These use H2 in MySQL mode and cover CRUD, updates, search, owner lookup, 400, 404 and 409.
 
 ### Postman
 1. Start with an empty database (`DROP DATABASE peer_tutoring;` if you ran it before), then start the app.
@@ -181,24 +198,31 @@ These use H2 in MySQL mode and cover CRUD, updates, search, owner lookup, 400, 4
 The collection saves generated IDs in variables automatically.
 
 ### Verification results
-| Check | Result when this code was prepared |
-|---|---|
-| Main sources compile with JDK 17 `javac` | Passed, using stand-in declarations for Spring, Jakarta Persistence and Validation |
-| Test source syntax | Parsed; not type-checked |
-| `pom.xml` and Postman JSON are well formed | Passed |
-| `mvn clean test` with real dependencies | Not run (Maven Central was unreachable) |
-| Application run against MySQL, Postman run, restart check | Not run |
 
-Run the last two checks before submitting and update this table with your own results.
+| Check | Result |
+|---|---|
+| Main sources compile with JDK 17 | Passed |
+| Automated tests (`mvn clean test`) | Passed — 6 tests, 0 failures, 0 errors |
+| Application startup with MySQL | Passed |
+| Tutor profile creation | Passed |
+| Tutor profile retrieval | Passed |
+| Case-insensitive tag search | Passed |
+| Tutoring offer creation with an existing tutor | Passed |
+| Full Postman collection run | Not yet verified |
+| Database persistence after application restart | Not yet verified |
+
+Automated tests use an H2 in-memory database. Manual API checks were performed against the local MySQL database.
 
 ## Submitting
-```
-git init
-git add .
-git commit -m "Lab 02: Peer Tutoring Exchange"
-git branch -M main
-git remote add origin <your-repository-url>
-git push -u origin main
+
+The project is hosted on GitHub:
+
+[https://github.com/vedikaverma1608/peer-tutoring-exchange](https://github.com/vedikaverma1608/peer-tutoring-exchange)
+
+To check the latest commit hash:
+
+```bash
 git rev-parse HEAD
 ```
-The last command prints the full commit hash for the form. Confirm the instructor can access the repository.
+
+Ensure the latest changes are committed and pushed to the `main` branch. Confirm that the instructor can access the repository.
